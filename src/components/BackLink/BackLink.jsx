@@ -1,11 +1,11 @@
 import { Link } from 'react-router';
+import { TextLink } from '../../design-system/atoms/TextLink/TextLink';
 import { ROUTES } from '../../constants/routes';
-import './BackLink.css';
 
 export function BackLink() {
   return (
-    <Link to={ROUTES.home} className="back-link">
-      <span aria-hidden="true">←</span> Назад до списку
-    </Link>
+    <TextLink as={Link} to={ROUTES.home} iconStart="←">
+      Назад до списку
+    </TextLink>
   );
 }

@@ -1,0 +1,39 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Introduction" />
+
+# Seismic UI — дизайн-система Earthquake Tracker
+
+Власна бібліотека UI-компонентів, з якої зібрано дашборд. Компоненти не знають про землетруси, Redux
+чи React Router: дані й поведінку передають контейнери застосунку через `props`.
+
+## Дизайн-токени
+
+Єдине джерело візуальних констант — `src/design-system/tokens/tokens.css`:
+
+- **примітиви** — палітра `--palette-*`, шкали `--space-*`, `--font-size-*`, `--radius-*`, `--shadow-*`, `--duration-*`;
+- **семантичні токени** — `--color-primary`, `--color-danger`, `--color-surface`, `--color-text-muted`… Посилаються на примітиви
+  й перевизначаються для світлої теми в `:root[data-theme='light']`.
+
+Компоненти використовують лише семантичні токени й шкали — жодних «магічних» кольорів чи відступів.
+Числова геометрія графіків (Recharts приймає лише числа) — у `tokens/chartTokens.js`.
+Брейкпоінти `--breakpoint-sm` / `--breakpoint-md` задокументовані в токенах і повторені в медіазапитах шаблонів,
+бо CSS-змінні всередині `@media` не працюють.
+Тема перемикається атрибутом `data-theme` на `<html>`; у Storybook — кнопкою теми на панелі інструментів.
+
+## Atomic design
+
+| Рівень | Компоненти |
+| --- | --- |
+| **Atoms** | `Button`, `IconButton`, `Badge`, `Tag`, `Spinner`, `Input`, `Select`, `Label`, `Heading`, `Text`, `TextLink`, `StatusDot`, `Stack`, `Grid`, `Card`, `List`, `TableCell`, `VisuallyHidden` |
+| **Molecules** | `FormField`, `TextField`, `SelectField`, `CardHeader`, `StatCard`, `DescriptionList`, `SegmentedControl`, `StatusMessage`, `StatusCallout`, `ConfirmButton`, `ListItem`, `TableHeaderCell`, `TableRow`, `Figure` |
+| **Organisms** | `DataTable`, `FilterPanel`, `PageHeader`, `DataChart`, `ChartDataTable` |
+| **Templates** | `AppShell`, `DashboardLayout` |
+
+## Принципи API
+
+- Варіативність через `props`: `variant`, `size`, `tone` замість власних класів.
+- Семантика через `as` (`Card as="section"`, `TextLink as={Link}`) — компонент не привʼязаний до тегу чи роутера.
+- Композиція через `children` і слоти (`CardHeader` → `children`, `ListItem` → `leading` / `trailing`).
+- Контрольовані поля повідомляють значення через `onValueChange(value)`.
+- Доступність вбудована: підписи полів, `aria-sort`, `aria-live`, доступні назви кнопок-іконок.

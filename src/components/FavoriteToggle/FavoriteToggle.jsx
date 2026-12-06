@@ -1,17 +1,13 @@
-import { useDispatch, useSelector } from 'react-redux';
-import { FavoriteButton } from '../FavoriteButton/FavoriteButton';
-import { favoriteToggled, selectIsFavorite } from '../../store/slices/favoritesSlice';
+import { Button } from '../../design-system/atoms/Button/Button';
+import { FavoriteStar } from '../FavoriteStar/FavoriteStar';
+import { useFavoriteToggle } from '../../hooks/useFavoriteToggle';
 
-export function FavoriteToggle({ earthquake, compact }) {
-  const isActive = useSelector((state) => selectIsFavorite(state, earthquake.id));
-  const dispatch = useDispatch();
+export function FavoriteToggle({ earthquake }) {
+  const { isFavorite, toggle } = useFavoriteToggle(earthquake);
 
   return (
-    <FavoriteButton
-      isActive={isActive}
-      onToggle={() => dispatch(favoriteToggled(earthquake))}
-      itemLabel={earthquake.place}
-      compact={compact}
-    />
+    <Button iconStart={<FavoriteStar isActive={isFavorite} />} onClick={toggle}>
+      {isFavorite ? 'Прибрати з обраного' : 'Додати в обране'}
+    </Button>
   );
 }

@@ -1,17 +1,15 @@
 import { useDispatch, useSelector } from 'react-redux';
+import { Button } from '../../design-system/atoms/Button/Button';
 import { selectTheme, themeToggled } from '../../store/slices/themeSlice';
 import { THEMES } from '../../constants/theme';
-import '../../styles/button.css';
-import './ThemeToggle.css';
 
 export function ThemeToggle() {
-  const theme = useSelector(selectTheme);
+  const isDark = useSelector(selectTheme) === THEMES.dark;
   const dispatch = useDispatch();
-  const isDark = theme === THEMES.dark;
 
   return (
-    <button type="button" className="btn theme-toggle" onClick={() => dispatch(themeToggled())}>
-      <span aria-hidden="true">{isDark ? '☀' : '☾'}</span> {isDark ? 'Світла тема' : 'Темна тема'}
-    </button>
+    <Button size="sm" iconStart={isDark ? '☀' : '☾'} onClick={() => dispatch(themeToggled())}>
+      {isDark ? 'Світла тема' : 'Темна тема'}
+    </Button>
   );
 }

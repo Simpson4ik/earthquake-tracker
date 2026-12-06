@@ -1,16 +1,45 @@
-# React + Vite
+# Earthquake Monitoring Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Дашборд сейсмічної активності на даних [USGS Earthquake Hazards Program](https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php):
+KPI, фільтри, режим тривоги, обране, графік (Recharts) і таблиця подій із дрілдауном на сторінку деталей.
 
-Currently, two official plugins are available:
+Стек: React 19, Vite 8, Redux Toolkit + RTK Query, React Router 7, Recharts, Storybook 11.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Запуск
 
-## React Compiler
+```bash
+npm install
+npm run dev              # застосунок — http://localhost:5173
+npm run storybook        # документація дизайн-системи — http://localhost:6006
+npm run lint
+npm run build            # збірка застосунку
+npm run build-storybook  # статична збірка Storybook у storybook-static/
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Дизайн-система (`src/design-system/`)
 
-## Expanding the ESLint configuration
+Дашборд зібрано з власної бібліотеки UI-компонентів. Вона не залежить від даних застосунку, Redux чи роутера.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- `tokens/tokens.css` — дизайн-токени, єдине джерело візуальних значень: палітра, семантичні кольори
+  (`--color-primary`, `--color-danger`, `--color-surface`…) для темної й світлої теми, типографіка, відступи,
+  радіуси, тіні, прозорість, анімації. `tokens/chartTokens.js` — числова геометрія графіків.
+- `atoms/` — Button, IconButton, Badge, Tag, Spinner, Input, Select, Label, Heading, Text, TextLink, StatusDot,
+  Stack, Grid, Card, List, TableCell, VisuallyHidden.
+- `molecules/` — FormField, TextField, SelectField, CardHeader, StatCard, DescriptionList, SegmentedControl,
+  StatusMessage, StatusCallout, ConfirmButton, ListItem, TableHeaderCell, TableRow, Figure.
+- `organisms/` — DataTable, FilterPanel, PageHeader, DataChart, ChartDataTable.
+- `templates/` — AppShell, DashboardLayout.
+- `styles/global.css` — базові стилі (reset, фокус, `prefers-reduced-motion`); підключається в застосунку й у Storybook.
+
+Варіанти задаються через `props` (`variant`, `size`, `tone`, `disabled`), семантика й роутер — через `as`
+(`<TextLink as={Link} to="/">`). Тема перемикається атрибутом `data-theme` на `<html>`.
+
+Кожен компонент має story з варіантами й станами (`*.stories.jsx` поруч із компонентом); сторінки
+**Foundations → Introduction / Tokens** описують принципи й токени.
+
+## Структура застосунку
+
+- `src/components/` — контейнери й доменні компоненти (читають стан через селектори, рендерять компоненти дизайн-системи).
+- `src/pages/` — сторінки: головна, деталі події, повідомлення (не знайдено / помилка).
+- `src/store/` — Redux Toolkit: slices, селектори, listener middleware.
+- `src/api/` — запити до USGS (RTK Query).

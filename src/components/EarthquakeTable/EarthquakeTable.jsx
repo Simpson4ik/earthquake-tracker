@@ -1,17 +1,38 @@
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useNavigate } from 'react-router';
+import { TextLink } from '../../design-system/atoms/TextLink/TextLink';
+import { DataTable } from '../../design-system/organisms/DataTable/DataTable';
 import { MagnitudeBadge } from '../MagnitudeBadge/MagnitudeBadge';
-import { FavoriteToggle } from '../FavoriteToggle/FavoriteToggle';
+import { FavoriteIconToggle } from '../FavoriteIconToggle/FavoriteIconToggle';
 import { selectSort, sortToggled } from '../../store/slices/filtersSlice';
 import { selectVisibleEarthquakes } from '../../store/selectors/earthquakesSelectors';
 import { COLUMNS } from '../../constants/columns';
 import { getCategory } from '../../constants/categories';
 import { getEarthquakePath } from '../../constants/routes';
 import { formatTime } from '../../utils/formatTime';
-import './EarthquakeTable.css';
 
-const ARIA_SORT = { asc: 'ascending', desc: 'descending' };
-const SORT_ARROW = { asc: ' ▲', desc: ' ▼' };
+const CELL_RENDERERS = {
+  place: (eq) => (
+    <TextLink as={Link} to={getEarthquakePath(eq.id)} variant="subtle">
+      {eq.place}
+    </TextLink>
+  ),
+  magnitude: (eq) => <MagnitudeBadge magnitude={eq.magnitude} />,
+  depth: (eq) => eq.depth.toFixed(1),
+  time: (eq) => formatTime(eq.time),
+  category: (eq) => getCategory(eq.magnitude).label,
+  favorite: (eq) => <FavoriteIconToggle earthquake={eq} />,
+};
+
+const TABLE_COLUMNS = COLUMNS.map(({ key, label, compare, layout }) => ({
+  key,
+  header: label,
+  sortable: Boolean(compare),
+  render: CELL_RENDERERS[key],
+  ...layout,
+}));
+
+const getRowKey = (eq) => eq.id;
 
 export function EarthquakeTable() {
   const earthquakes = useSelector(selectVisibleEarthquakes);
@@ -19,58 +40,15 @@ export function EarthquakeTable() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  const handleRowClick = (event, id) => {
-    const isControlClick = event.target.closest('a, button');
-    const isSelectingText = !window.getSelection().isCollapsed;
-    if (!isControlClick && !isSelectingText) {
-      navigate(getEarthquakePath(id));
-    }
-  };
-
   return (
-    <table className="earthquake-table">
-      <thead>
-        <tr>
-          {COLUMNS.map(({ key, label, compare }) => {
-            if (!compare) {
-              return (
-                <th key={key} scope="col" className="th-static">
-                  {label}
-                </th>
-              );
-            }
-            const isActive = key === sort.key;
-            return (
-              <th key={key} scope="col" aria-sort={isActive ? ARIA_SORT[sort.direction] : 'none'}>
-                <button type="button" className="sort-button" onClick={() => dispatch(sortToggled(key))}>
-                  {label}
-                  <span aria-hidden="true">{isActive ? SORT_ARROW[sort.direction] : ''}</span>
-                </button>
-              </th>
-            );
-          })}
-        </tr>
-      </thead>
-      <tbody>
-        {earthquakes.map((eq) => (
-          <tr key={eq.id} onClick={(event) => handleRowClick(event, eq.id)}>
-            <td className="earthquake-place">
-              <Link to={getEarthquakePath(eq.id)} className="earthquake-link">
-                {eq.place}
-              </Link>
-            </td>
-            <td>
-              <MagnitudeBadge magnitude={eq.magnitude} />
-            </td>
-            <td>{eq.depth.toFixed(1)}</td>
-            <td>{formatTime(eq.time)}</td>
-            <td>{getCategory(eq.magnitude).label}</td>
-            <td className="td-favorite">
-              <FavoriteToggle earthquake={eq} compact />
-            </td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
+    <DataTable
+      caption="Сейсмічні події"
+      columns={TABLE_COLUMNS}
+      rows={earthquakes}
+      getRowKey={getRowKey}
+      sort={sort}
+      onSortChange={(key) => dispatch(sortToggled(key))}
+      onRowActivate={(eq) => navigate(getEarthquakePath(eq.id))}
+    />
   );
 }

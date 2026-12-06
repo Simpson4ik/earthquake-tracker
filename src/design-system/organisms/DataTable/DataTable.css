@@ -1,0 +1,10 @@
+.ds-data-table {
+  overflow-x: auto;
+}
+
+.ds-data-table__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-md);
+  font-variant-numeric: tabular-nums;
+}

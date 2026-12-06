@@ -1,4 +1,5 @@
 import { useDispatch, useSelector } from 'react-redux';
+import { StatusMessage } from '../../design-system/molecules/StatusMessage/StatusMessage';
 import { EarthquakeTable } from '../EarthquakeTable/EarthquakeTable';
 import { LoadingState } from '../LoadingState/LoadingState';
 import { ErrorState } from '../ErrorState/ErrorState';
@@ -17,7 +18,7 @@ export function EarthquakeListBody() {
     return <ErrorState error={error} onRetry={() => dispatch(feedRefetchRequested())} />;
   }
   if (isEmpty) {
-    return <div className="status-message">Подій за вибраними умовами не знайдено</div>;
+    return <StatusMessage>Подій за вибраними умовами не знайдено</StatusMessage>;
   }
   return <EarthquakeTable />;
 }

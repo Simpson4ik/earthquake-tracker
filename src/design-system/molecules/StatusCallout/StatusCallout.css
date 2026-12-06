@@ -1,0 +1,10 @@
+.ds-status-callout {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-sunken);
+  transition: background-color var(--duration-normal) var(--easing-standard);
+}
+
+.ds-status-callout--danger {
+  background-color: var(--color-danger-inset);
+}

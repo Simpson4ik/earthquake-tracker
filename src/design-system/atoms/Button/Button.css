@@ -1,0 +1,126 @@
+.ds-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1-5);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-md);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+  white-space: nowrap;
+  text-align: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color var(--duration-fast) var(--easing-standard),
+    border-color var(--duration-fast) var(--easing-standard),
+    color var(--duration-fast) var(--easing-standard);
+}
+
+.ds-button:disabled {
+  opacity: var(--opacity-disabled);
+  cursor: not-allowed;
+}
+
+.ds-button__icon {
+  font-size: var(--size-icon);
+  line-height: 1;
+}
+
+/* ---------- Розміри ---------- */
+.ds-button--sm {
+  padding: var(--space-1-5) var(--space-3);
+  font-size: var(--font-size-md);
+}
+
+.ds-button--md {
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--font-size-md);
+}
+
+.ds-button--lg {
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--font-size-base);
+}
+
+/* Кнопка на всю ширину може мати довгий підпис — дозволяємо перенесення, щоб не було переповнення. */
+/* ---------- Форма: квадратна кнопка-іконка (після розмірів, щоб перекрити їхні відступи) ---------- */
+.ds-button--square {
+  min-width: var(--size-icon-button);
+  min-height: var(--size-icon-button);
+  padding: var(--space-1);
+}
+
+.ds-button--square.ds-button--lg {
+  min-width: var(--size-icon-button-lg);
+  min-height: var(--size-icon-button-lg);
+}
+
+.ds-button--square.ds-button--sm .ds-button__icon {
+  font-size: var(--font-size-lg);
+}
+
+.ds-button--square.ds-button--md .ds-button__icon {
+  font-size: var(--font-size-xl);
+}
+
+.ds-button--square.ds-button--lg .ds-button__icon {
+  font-size: var(--font-size-2xl);
+}
+
+.ds-button--full-width {
+  width: 100%;
+  white-space: normal;
+}
+
+/* ---------- Варіанти ---------- */
+.ds-button--secondary {
+  background-color: var(--color-control);
+  border-color: var(--color-border-strong);
+  color: var(--color-text);
+}
+
+.ds-button--secondary:hover:not(:disabled) {
+  background-color: var(--color-control-hover);
+}
+
+.ds-button--primary {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.ds-button--primary:hover:not(:disabled) {
+  background-color: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+}
+
+.ds-button--danger {
+  background-color: var(--color-danger-solid);
+  border-color: var(--color-danger-solid-hover);
+  color: var(--color-on-danger);
+}
+
+.ds-button--danger:hover:not(:disabled) {
+  background-color: var(--color-danger-solid-hover);
+}
+
+.ds-button--danger-outline {
+  background-color: var(--color-control);
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+.ds-button--danger-outline:hover:not(:disabled) {
+  background-color: var(--color-control-hover);
+}
+
+.ds-button--ghost {
+  background-color: transparent;
+  color: var(--color-text-muted);
+}
+
+.ds-button--ghost:hover:not(:disabled) {
+  background-color: var(--color-overlay-hover);
+  color: var(--color-text);
+}

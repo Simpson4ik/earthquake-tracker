@@ -1,0 +1,225 @@
+/*
+ * Дизайн-токени — єдине джерело візуальних констант.
+ *
+ * Рівні:
+ * 1. Примітиви (--palette-*, --space-*, --font-size-*, --radius-*…) — сирі значення шкал.
+ * 2. Семантичні токени (--color-primary, --color-surface…) — посилаються на примітиви
+ *    й перевизначаються для світлої теми. Компоненти використовують ЛИШЕ семантичні
+ *    токени та шкали, ніколи не «магічні» значення.
+ */
+
+:root {
+  /* ---------- Палітра (примітиви) ---------- */
+  --palette-white: #ffffff;
+  --palette-black: #000000;
+
+  --palette-slate-50: #f8fafc;
+  --palette-slate-100: #f1f5f9;
+  --palette-slate-200: #e2e8f0;
+  --palette-slate-300: #cbd5e1;
+  --palette-slate-400: #94a3b8;
+  --palette-slate-600: #475569;
+  --palette-slate-700: #334155;
+  --palette-slate-800: #1e293b;
+  --palette-slate-900: #0f172a;
+  --palette-slate-950: #0b1120;
+
+  --palette-sky-400: #38bdf8;
+  --palette-sky-500: #0ea5e9;
+  --palette-sky-700: #0369a1;
+  --palette-sky-800: #075985;
+
+  --palette-purple-500: #a855f7;
+  --palette-purple-700: #7e22ce;
+
+  --palette-green-400: #4ade80;
+  --palette-green-500: #22c55e;
+  --palette-green-600: #16a34a;
+  --palette-green-700: #15803d;
+  --palette-green-800: #166534;
+
+  --palette-yellow-400: #facc15;
+  --palette-yellow-700: #a16207;
+  --palette-yellow-800: #854d0e;
+
+  --palette-red-50: #fef2f2;
+  --palette-red-400: #f87171;
+  --palette-red-500: #ef4444;
+  --palette-red-600: #dc2626;
+  --palette-red-700: #b91c1c;
+  --palette-red-950: #261b23;
+
+  /* ---------- Типографіка ---------- */
+  --font-family-base: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu,
+    Cantarell, sans-serif;
+  --font-family-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+
+  --font-size-2xs: 0.7rem;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.8rem;
+  --font-size-md: 0.875rem;
+  --font-size-base: 0.95rem;
+  --font-size-lg: 1rem;
+  --font-size-xl: 1.35rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 1.75rem;
+  --font-size-4xl: 2rem;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --line-height-tight: 1.2;
+  --line-height-snug: 1.4;
+  --line-height-normal: 1.5;
+
+  --letter-spacing-caps: 0.05em;
+
+  /* ---------- Відступи (шкала 4px) ---------- */
+  --space-0: 0;
+  --space-0-5: 0.125rem;
+  --space-1: 0.25rem;
+  --space-1-5: 0.375rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+
+  /* ---------- Радіуси ---------- */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-full: 9999px;
+
+  /* ---------- Розміри ---------- */
+  --border-width: 1px;
+  --stroke-sm: 2px;
+  --stroke-md: 3px;
+  --stroke-lg: 4px;
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+  --focus-ring-offset-tight: 1px;
+  --size-dot: 0.625rem;
+  --size-icon-button: 2rem;
+  --size-icon-button-lg: 2.5rem;
+  --size-icon: 1.1em;
+  --size-spinner-sm: 1rem;
+  --size-spinner-md: 1.5rem;
+  --size-spinner-lg: 2.25rem;
+  --size-viewport-min: 320px;
+  --size-container: 1200px;
+  --size-sidebar: 360px;
+  --size-card-min: 220px;
+  --size-panel-min: 320px;
+  --size-scroll-area: 20rem;
+
+  /* ---------- Прозорість ---------- */
+  --opacity-disabled: 0.4;
+
+  /*
+   * Брейкпоінти (довідково): --breakpoint-sm 600px, --breakpoint-md 900px.
+   * CSS-змінні не працюють усередині @media, тому шаблони AppShell і DashboardLayout
+   * повторюють ці значення в медіазапитах із посиланням на назву токена.
+   */
+  --breakpoint-sm: 600px;
+  --breakpoint-md: 900px;
+
+  /* ---------- Рух ---------- */
+  --duration-fast: 150ms;
+  --duration-normal: 300ms;
+  --duration-spin: 800ms;
+  --easing-standard: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ---------- Семантика: темна тема (типова) ---------- */
+  color-scheme: dark;
+
+  --color-bg: var(--palette-slate-950);
+  --color-surface: var(--palette-slate-800);
+  --color-surface-sunken: var(--palette-slate-900);
+  --color-control: var(--palette-slate-700);
+  --color-control-hover: var(--palette-slate-600);
+  --color-border: var(--palette-slate-700);
+  --color-border-strong: var(--palette-slate-600);
+  --color-overlay-hover: color-mix(in srgb, var(--palette-slate-400) 8%, transparent);
+
+  --color-text: var(--palette-slate-50);
+  --color-text-soft: var(--palette-slate-300);
+  --color-text-muted: var(--palette-slate-400);
+
+  --color-primary: var(--palette-sky-400);
+  --color-primary-hover: var(--palette-sky-500);
+  --color-primary-soft: color-mix(in srgb, var(--palette-sky-400) 10%, transparent);
+  --color-on-primary: var(--palette-slate-900);
+
+  --color-secondary: var(--palette-purple-500);
+  --color-secondary-soft: color-mix(in srgb, var(--palette-purple-500) 10%, transparent);
+
+  --color-success: var(--palette-green-400);
+  --color-success-soft: color-mix(in srgb, var(--palette-green-400) 15%, transparent);
+  --color-success-solid: var(--palette-green-500);
+
+  --color-warning: var(--palette-yellow-400);
+  --color-warning-soft: color-mix(in srgb, var(--palette-yellow-400) 15%, transparent);
+
+  --color-danger: var(--palette-red-400);
+  --color-danger-soft: color-mix(in srgb, var(--palette-red-400) 18%, transparent);
+  --color-danger-solid: var(--palette-red-600);
+  --color-danger-solid-hover: var(--palette-red-700);
+  --color-danger-border: color-mix(in srgb, var(--palette-red-500) 40%, transparent);
+  --color-on-danger: var(--palette-white);
+
+  --color-danger-surface: var(--palette-red-950);
+  --color-danger-inset: color-mix(in srgb, var(--palette-slate-900) 70%, transparent);
+
+  --color-focus-ring: var(--color-primary);
+
+  /* ---------- Тіні ---------- */
+  --shadow-sm: 0 1px 2px 0 color-mix(in srgb, var(--palette-black) 15%, transparent);
+  --shadow-md: 0 4px 6px -1px color-mix(in srgb, var(--palette-black) 20%, transparent);
+  --shadow-glow-danger: 0 0 8px var(--palette-red-500);
+}
+
+/* ---------- Семантика: світла тема ---------- */
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --color-bg: var(--palette-slate-100);
+  --color-surface: var(--palette-white);
+  --color-surface-sunken: var(--palette-slate-100);
+  --color-control: var(--palette-slate-200);
+  --color-control-hover: var(--palette-slate-300);
+  --color-border: var(--palette-slate-200);
+  --color-border-strong: var(--palette-slate-300);
+  --color-overlay-hover: color-mix(in srgb, var(--palette-slate-900) 4%, transparent);
+
+  --color-text: var(--palette-slate-900);
+  --color-text-soft: var(--palette-slate-700);
+  --color-text-muted: var(--palette-slate-600);
+
+  --color-primary: var(--palette-sky-700);
+  --color-primary-hover: var(--palette-sky-800);
+  --color-primary-soft: color-mix(in srgb, var(--palette-sky-700) 10%, transparent);
+  --color-on-primary: var(--palette-white);
+
+  --color-secondary: var(--palette-purple-700);
+  --color-secondary-soft: color-mix(in srgb, var(--palette-purple-700) 10%, transparent);
+
+  --color-success: var(--palette-green-800);
+  --color-success-soft: color-mix(in srgb, var(--palette-green-700) 12%, transparent);
+  --color-success-solid: var(--palette-green-600);
+
+  --color-warning: var(--palette-yellow-800);
+  --color-warning-soft: color-mix(in srgb, var(--palette-yellow-700) 12%, transparent);
+
+  --color-danger: var(--palette-red-700);
+  --color-danger-soft: color-mix(in srgb, var(--palette-red-700) 12%, transparent);
+  --color-danger-surface: var(--palette-red-50);
+  --color-danger-inset: color-mix(in srgb, var(--palette-white) 70%, transparent);
+
+  --shadow-sm: 0 1px 2px 0 color-mix(in srgb, var(--palette-slate-900) 6%, transparent);
+  --shadow-md: 0 4px 6px -1px color-mix(in srgb, var(--palette-slate-900) 8%, transparent);
+}

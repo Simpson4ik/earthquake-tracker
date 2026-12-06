@@ -1,0 +1,90 @@
+.ds-text {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Розміри ---------- */
+.ds-text--size-xs {
+  font-size: var(--font-size-xs);
+}
+
+.ds-text--size-sm {
+  font-size: var(--font-size-sm);
+}
+
+.ds-text--size-md {
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-snug);
+}
+
+.ds-text--size-base {
+  font-size: var(--font-size-base);
+}
+
+.ds-text--size-stat {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+}
+
+/* ---------- Тон ---------- */
+.ds-text--tone-default {
+  color: var(--color-text);
+}
+
+.ds-text--tone-soft {
+  color: var(--color-text-soft);
+}
+
+.ds-text--tone-muted {
+  color: var(--color-text-muted);
+}
+
+.ds-text--tone-primary {
+  color: var(--color-primary);
+}
+
+.ds-text--tone-success {
+  color: var(--color-success);
+}
+
+.ds-text--tone-warning {
+  color: var(--color-warning);
+}
+
+.ds-text--tone-danger {
+  color: var(--color-danger);
+}
+
+.ds-text--tone-inherit {
+  color: inherit;
+}
+
+/* ---------- Насиченість ---------- */
+.ds-text--weight-regular {
+  font-weight: var(--font-weight-regular);
+}
+
+.ds-text--weight-medium {
+  font-weight: var(--font-weight-medium);
+}
+
+.ds-text--weight-semibold {
+  font-weight: var(--font-weight-semibold);
+}
+
+.ds-text--weight-bold {
+  font-weight: var(--font-weight-bold);
+}
+
+.ds-text--numeric {
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-text--align-center {
+  text-align: center;
+}
+
+.ds-text--align-end {
+  text-align: end;
+}

@@ -1,9 +1,10 @@
-import '../../styles/status.css';
+import { Spinner } from '../../design-system/atoms/Spinner/Spinner';
+import { StatusMessage } from '../../design-system/molecules/StatusMessage/StatusMessage';
 
 export function LoadingState() {
   return (
-    <div className="status-message" role="status">
+    <StatusMessage role="status" icon={<Spinner size="sm" />}>
       Завантаження даних USGS…
-    </div>
+    </StatusMessage>
   );
 }

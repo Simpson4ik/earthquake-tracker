@@ -1,0 +1,24 @@
+.ds-card {
+  margin: 0;
+  min-width: 0;
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  transition:
+    background-color var(--duration-normal) var(--easing-standard),
+    border-color var(--duration-normal) var(--easing-standard);
+}
+
+.ds-card--padding-md {
+  padding: var(--space-5);
+}
+
+.ds-card--padding-lg {
+  padding: var(--space-12) var(--space-6);
+}
+
+.ds-card--danger {
+  background-color: var(--color-danger-surface);
+  border-color: var(--color-danger-border);
+}

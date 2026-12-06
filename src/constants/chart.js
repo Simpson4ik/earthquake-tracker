@@ -1,3 +1,5 @@
+import { CHART_TOKENS } from '../design-system/tokens/chartTokens';
+
 export const CHART_TYPE_OPTIONS = [
   { value: 'bar', label: 'Стовпчики' },
   { value: 'line', label: 'Лінія' },
@@ -11,7 +13,7 @@ export const CHART_GROUPING_OPTIONS = [
 
 export const DEFAULT_CHART = { type: 'bar', groupBy: 'time' };
 
-export const CHART_HEIGHT = 280;
+export const CHART_HEIGHT = CHART_TOKENS.height;
 
 export const CHART_DESCRIPTIONS = {
   time: 'Кількість подій у кожному проміжку часу',

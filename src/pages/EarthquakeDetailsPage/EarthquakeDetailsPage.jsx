@@ -1,4 +1,5 @@
 import { useParams } from 'react-router';
+import { Stack } from '../../design-system/atoms/Stack/Stack';
 import { BackLink } from '../../components/BackLink/BackLink';
 import { LoadingState } from '../../components/LoadingState/LoadingState';
 import { ErrorState } from '../../components/ErrorState/ErrorState';
@@ -7,7 +8,6 @@ import { MessagePage } from '../MessagePage/MessagePage';
 import { useEarthquakeDetails } from '../../hooks/useEarthquakeDetails';
 import { isEventMissingError } from '../../api/earthquakesApi';
 import { getPageTitle } from '../../constants/app';
-import './EarthquakeDetailsPage.css';
 
 export function EarthquakeDetailsPage() {
   const { id } = useParams();
@@ -18,12 +18,14 @@ export function EarthquakeDetailsPage() {
   }
 
   return (
-    <main className="details-page">
+    <Stack as="main" gap={5}>
       <title>{getPageTitle(earthquake?.place ?? 'Деталі події')}</title>
-      <BackLink />
-      {loading && <LoadingState />}
-      {error && <ErrorState error={error} onRetry={refetch} />}
-      {earthquake && <EarthquakeDetails earthquake={earthquake} />}
-    </main>
+      <Stack direction="row">
+        <BackLink />
+      </Stack>
+      {loading ? <LoadingState /> : null}
+      {error ? <ErrorState error={error} onRetry={refetch} /> : null}
+      {earthquake ? <EarthquakeDetails earthquake={earthquake} /> : null}
+    </Stack>
   );
 }

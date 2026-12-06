@@ -1,31 +1,35 @@
+import { useId } from 'react';
 import { useSelector } from 'react-redux';
+import { Card } from '../../design-system/atoms/Card/Card';
+import { CardHeader } from '../../design-system/molecules/CardHeader/CardHeader';
 import { EarthquakeListBody } from './EarthquakeListBody';
 import {
   selectFeedStatus,
   selectFilteredCount,
   selectVisibleCount,
 } from '../../store/selectors/earthquakesSelectors';
-import './EarthquakeList.css';
+
+function formatCount(totalCount, visibleCount) {
+  const shown = visibleCount < totalCount ? ` · показано ${visibleCount}` : '';
+  return `Знайдено: ${totalCount}${shown}`;
+}
 
 export function EarthquakeList() {
+  const titleId = useId();
   const { loading, error } = useSelector(selectFeedStatus);
   const totalCount = useSelector(selectFilteredCount);
   const visibleCount = useSelector(selectVisibleCount);
   const isReady = !loading && !error;
 
   return (
-    <div className="widget-box earthquake-list-widget">
-      <div className="list-header">
-        <h3 className="widget-title">Останні сейсмічні події</h3>
-        <span className="list-count-badge" aria-live="polite">
-          {isReady && `Знайдено: ${totalCount}`}
-          {isReady && visibleCount < totalCount && ` · показано ${visibleCount}`}
-        </span>
-      </div>
-
-      <div className="earthquake-items-container">
-        <EarthquakeListBody />
-      </div>
-    </div>
+    <Card as="section" aria-labelledby={titleId}>
+      <CardHeader
+        title="Останні сейсмічні події"
+        titleId={titleId}
+        description={isReady ? formatCount(totalCount, visibleCount) : ''}
+        descriptionLive="polite"
+      />
+      <EarthquakeListBody />
+    </Card>
   );
 }

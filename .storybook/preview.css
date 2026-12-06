@@ -1,0 +1,6 @@
+/* Полотно stories (і в Canvas, і в блоках Docs) отримує фон поточної теми з токенів. */
+.sb-show-main,
+.docs-story {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}

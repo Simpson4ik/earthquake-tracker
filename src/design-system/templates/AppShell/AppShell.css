@@ -1,0 +1,17 @@
+.ds-app-shell {
+  max-width: var(--size-container);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-6);
+}
+
+.ds-app-shell__content:focus {
+  outline: none;
+}
+
+/* 600px = --breakpoint-sm (CSS-змінні в @media не підтримуються). */
+@media (max-width: 600px) {
+  .ds-app-shell {
+    padding: var(--space-6) var(--space-4);
+  }
+}

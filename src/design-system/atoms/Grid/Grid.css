@@ -1,0 +1,22 @@
+.ds-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--ds-grid-min)), 1fr));
+  margin: 0;
+  padding: 0;
+}
+
+.ds-grid--min-card {
+  --ds-grid-min: var(--size-card-min);
+}
+
+.ds-grid--min-panel {
+  --ds-grid-min: var(--size-panel-min);
+}
+
+.ds-grid--gap-4 {
+  gap: var(--space-4);
+}
+
+.ds-grid--gap-6 {
+  gap: var(--space-6);
+}

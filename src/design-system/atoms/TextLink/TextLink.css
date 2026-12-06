@@ -1,0 +1,23 @@
+/* `--ds-link-decoration` — точка налаштування для батьківських компонентів (напр. рядок таблиці при наведенні). */
+.ds-text-link {
+  text-decoration: var(--ds-link-decoration, none);
+  overflow-wrap: anywhere;
+}
+
+.ds-text-link:hover,
+.ds-text-link:focus-visible {
+  text-decoration: underline;
+}
+
+.ds-text-link--primary {
+  color: var(--color-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.ds-text-link--subtle {
+  color: inherit;
+}
+
+.ds-text-link__icon {
+  margin-inline-end: var(--space-1);
+}

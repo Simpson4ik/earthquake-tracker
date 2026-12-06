@@ -1,0 +1,9 @@
+.ds-tr--interactive {
+  cursor: pointer;
+}
+
+/* Наведення на рядок підкреслює посилання в ньому через публічну змінну TextLink. */
+.ds-tr--interactive:hover {
+  background-color: var(--color-overlay-hover);
+  --ds-link-decoration: underline;
+}
