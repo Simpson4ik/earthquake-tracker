@@ -1,0 +1,13 @@
+.ds-dashboard-layout {
+  display: grid;
+  grid-template-columns: var(--size-sidebar) minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+
+/* 900px = --breakpoint-md (CSS-змінні в @media не підтримуються). */
+@media (max-width: 900px) {
+  .ds-dashboard-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

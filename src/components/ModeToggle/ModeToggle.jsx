@@ -1,42 +1,45 @@
+import { useId } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { Button } from '../../design-system/atoms/Button/Button';
+import { Card } from '../../design-system/atoms/Card/Card';
+import { Stack } from '../../design-system/atoms/Stack/Stack';
+import { Tag } from '../../design-system/atoms/Tag/Tag';
+import { CardHeader } from '../../design-system/molecules/CardHeader/CardHeader';
+import { StatusCallout } from '../../design-system/molecules/StatusCallout/StatusCallout';
 import { alertModeToggled, selectIsAlertMode } from '../../store/slices/filtersSlice';
 import { ALERT_MAGNITUDE } from '../../constants/categories';
 import { formatMinMagnitude } from '../../utils/formatMagnitude';
-import '../../styles/button.css';
-import './ModeToggle.css';
 
 export function ModeToggle() {
+  const titleId = useId();
   const isAlertMode = useSelector(selectIsAlertMode);
   const dispatch = useDispatch();
 
   return (
-    <div className={`widget-box mode-toggle-widget ${isAlertMode ? 'alert-active' : ''}`}>
-      <div className="widget-header">
-        <h3 className="widget-title">Режим моніторингу</h3>
-        <span className="widget-tag">Conditional</span>
-      </div>
+    <Card as="section" tone={isAlertMode ? 'danger' : 'default'} aria-labelledby={titleId}>
+      <CardHeader title="Режим моніторингу" titleId={titleId}>
+        <Tag>Conditional</Tag>
+      </CardHeader>
 
-      <div className="toggle-status-box">
-        <div className="status-indicator">
-          <span className={`status-dot ${isAlertMode ? 'dot-active' : ''}`} />
-          <span className="status-label">
-            {isAlertMode ? 'Критичний моніторинг' : 'Стандартний моніторинг'}
-          </span>
-        </div>
-        <p className="status-description">
+      <Stack gap={5}>
+        <StatusCallout
+          tone={isAlertMode ? 'danger' : 'success'}
+          title={isAlertMode ? 'Критичний моніторинг' : 'Стандартний моніторинг'}
+        >
           {isAlertMode
             ? `У списку лише сильні події (${formatMinMagnitude(ALERT_MAGNITUDE)}).`
             : 'Поточний збір загальної телеметрії з усіх підключених сейсмостанцій.'}
-        </p>
-      </div>
+        </StatusCallout>
 
-      <button
-        type="button"
-        className={`btn btn-block btn-toggle ${isAlertMode ? 'btn-toggle-on' : ''}`}
-        onClick={() => dispatch(alertModeToggled())}
-      >
-        {isAlertMode ? 'Вимкнути режим тривоги' : 'Увімкнути режим тривоги'}
-      </button>
-    </div>
+        <Button
+          variant={isAlertMode ? 'danger' : 'secondary'}
+          size="lg"
+          fullWidth
+          onClick={() => dispatch(alertModeToggled())}
+        >
+          {isAlertMode ? 'Вимкнути режим тривоги' : 'Увімкнути режим тривоги'}
+        </Button>
+      </Stack>
+    </Card>
   );
 }

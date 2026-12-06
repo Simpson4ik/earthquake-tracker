@@ -1,21 +1,20 @@
 import { Link } from 'react-router';
+import { PageHeader } from '../../design-system/organisms/PageHeader/PageHeader';
+import { TextLink } from '../../design-system/atoms/TextLink/TextLink';
 import { ThemeToggle } from '../ThemeToggle/ThemeToggle';
 import { ROUTES } from '../../constants/routes';
-import './Header.css';
 
 export function Header({ appName, subtitle }) {
   return (
-    <header className="dashboard-header">
-      <div className="header-top">
-        <div className="header-badge">USGS Seismic Monitor</div>
-        <ThemeToggle />
-      </div>
-      <h1 className="header-title">
-        <Link to={ROUTES.home} className="header-title-link">
+    <PageHeader
+      eyebrow="USGS Seismic Monitor"
+      title={
+        <TextLink as={Link} to={ROUTES.home} variant="subtle">
           {appName}
-        </Link>
-      </h1>
-      <p className="header-subtitle">{subtitle}</p>
-    </header>
+        </TextLink>
+      }
+      subtitle={subtitle}
+      actions={<ThemeToggle />}
+    />
   );
 }

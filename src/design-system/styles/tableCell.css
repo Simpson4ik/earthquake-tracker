@@ -1,0 +1,17 @@
+/* Спільна основа комірок таблиці: заголовків (`TableHeaderCell`) і даних (`TableCell`). */
+.ds-th,
+.ds-td {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: var(--border-width) solid var(--color-border);
+  text-align: start;
+}
+
+.ds-th--center,
+.ds-td--center {
+  text-align: center;
+}
+
+.ds-th--end,
+.ds-td--end {
+  text-align: end;
+}

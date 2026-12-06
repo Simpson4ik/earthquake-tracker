@@ -1,9 +1,9 @@
-import '../../styles/status.css';
+import { StatusMessage } from '../../design-system/molecules/StatusMessage/StatusMessage';
 
 export function ChartLoadError() {
   return (
-    <div className="status-message status-error" role="alert">
+    <StatusMessage tone="danger" role="alert">
       Не вдалося завантажити графік. Оновіть сторінку.
-    </div>
+    </StatusMessage>
   );
 }

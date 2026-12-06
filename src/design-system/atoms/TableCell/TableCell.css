@@ -1,0 +1,11 @@
+.ds-td {
+  color: var(--color-text);
+}
+
+.ds-td--compact {
+  padding-block: var(--space-1);
+}
+
+.ds-td--nowrap {
+  white-space: nowrap;
+}

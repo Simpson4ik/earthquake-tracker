@@ -1,0 +1,15 @@
+.ds-description-list {
+  margin: 0;
+}
+
+.ds-description-list__row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-2) 0;
+  font-size: var(--font-size-md);
+}
+
+.ds-description-list__row + .ds-description-list__row {
+  border-top: var(--border-width) solid var(--color-border);
+}

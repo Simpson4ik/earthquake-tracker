@@ -1,13 +1,14 @@
-import '../../styles/button.css';
-import '../../styles/status.css';
+import { Button } from '../../design-system/atoms/Button/Button';
+import { StatusMessage } from '../../design-system/molecules/StatusMessage/StatusMessage';
 
 export function ErrorState({ error, onRetry }) {
   return (
-    <div className="status-message status-error" role="alert">
-      <p>Не вдалося завантажити дані. {error.message}</p>
-      <button type="button" className="btn btn-retry" onClick={onRetry}>
-        Спробувати ще раз
-      </button>
-    </div>
+    <StatusMessage
+      tone="danger"
+      role="alert"
+      action={<Button onClick={onRetry}>Спробувати ще раз</Button>}
+    >
+      Не вдалося завантажити дані. {error.message}
+    </StatusMessage>
   );
 }

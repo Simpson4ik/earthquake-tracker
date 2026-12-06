@@ -1,7 +1,11 @@
+import { Badge } from '../../design-system/atoms/Badge/Badge';
 import { getCategory } from '../../constants/categories';
 import { formatMagnitude } from '../../utils/formatMagnitude';
-import './MagnitudeBadge.css';
 
-export function MagnitudeBadge({ magnitude }) {
-  return <span className={`mag-badge mag-${getCategory(magnitude).id}`}>{formatMagnitude(magnitude)}</span>;
+export function MagnitudeBadge({ magnitude, size }) {
+  return (
+    <Badge tone={getCategory(magnitude).tone} size={size}>
+      {formatMagnitude(magnitude)}
+    </Badge>
+  );
 }

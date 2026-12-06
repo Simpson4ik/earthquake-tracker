@@ -1,7 +1,12 @@
 import { useId } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { Card } from '../../design-system/atoms/Card/Card';
+import { Stack } from '../../design-system/atoms/Stack/Stack';
+import { Tag } from '../../design-system/atoms/Tag/Tag';
+import { CardHeader } from '../../design-system/molecules/CardHeader/CardHeader';
+import { Figure } from '../../design-system/molecules/Figure/Figure';
+import { SegmentedControl } from '../../design-system/molecules/SegmentedControl/SegmentedControl';
 import { ChartBody } from './ChartBody';
-import { SegmentedControl } from '../SegmentedControl/SegmentedControl';
 import { selectChartData, selectFeedStatus } from '../../store/selectors/earthquakesSelectors';
 import {
   chartGroupingChanged,
@@ -16,9 +21,6 @@ import {
   CHART_LABEL_HEADERS,
   CHART_TYPE_OPTIONS,
 } from '../../constants/chart';
-import './EarthquakeChartWidget.css';
-
-const FIGURE_STYLE = { '--chart-height': `${CHART_HEIGHT}px` };
 
 export function EarthquakeChartWidget() {
   const titleId = useId();
@@ -29,40 +31,41 @@ export function EarthquakeChartWidget() {
   const dispatch = useDispatch();
 
   return (
-    <section className="widget-box chart-widget" aria-labelledby={titleId}>
-      <div className="widget-header">
-        <h3 id={titleId} className="widget-title">
-          Графік подій
-        </h3>
-        <span className="widget-tag">Recharts</span>
-      </div>
+    <Card as="section" aria-labelledby={titleId}>
+      <CardHeader title="Графік подій" titleId={titleId}>
+        <Tag>Recharts</Tag>
+      </CardHeader>
 
-      <div className="chart-controls">
-        <SegmentedControl
-          legend="Групування"
-          options={CHART_GROUPING_OPTIONS}
-          value={groupBy}
-          onChange={(value) => dispatch(chartGroupingChanged(value))}
-        />
-        <SegmentedControl
-          legend="Тип графіка"
-          options={CHART_TYPE_OPTIONS}
-          value={type}
-          onChange={(value) => dispatch(chartTypeChanged(value))}
-        />
-      </div>
+      <Stack gap={4}>
+        <Stack direction="row" gap={6} wrap>
+          <SegmentedControl
+            legend="Групування"
+            options={CHART_GROUPING_OPTIONS}
+            value={groupBy}
+            onValueChange={(value) => dispatch(chartGroupingChanged(value))}
+          />
+          <SegmentedControl
+            legend="Тип графіка"
+            options={CHART_TYPE_OPTIONS}
+            value={type}
+            onValueChange={(value) => dispatch(chartTypeChanged(value))}
+          />
+        </Stack>
 
-      <figure className="chart-figure" style={FIGURE_STYLE}>
-        <ChartBody
-          loading={loading}
-          error={error}
-          data={data}
-          type={type}
-          description={CHART_DESCRIPTIONS[groupBy]}
-          labelHeader={CHART_LABEL_HEADERS[groupBy]}
-        />
-        <figcaption className="chart-caption">{CHART_DESCRIPTIONS[groupBy]} (з урахуванням активних фільтрів)</figcaption>
-      </figure>
-    </section>
+        <Figure
+          minHeight={CHART_HEIGHT}
+          caption={`${CHART_DESCRIPTIONS[groupBy]} (з урахуванням активних фільтрів)`}
+        >
+          <ChartBody
+            loading={loading}
+            error={error}
+            data={data}
+            type={type}
+            description={CHART_DESCRIPTIONS[groupBy]}
+            labelHeader={CHART_LABEL_HEADERS[groupBy]}
+          />
+        </Figure>
+      </Stack>
+    </Card>
   );
 }

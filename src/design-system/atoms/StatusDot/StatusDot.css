@@ -1,0 +1,27 @@
+.ds-status-dot {
+  display: inline-block;
+  flex-shrink: 0;
+  width: var(--size-dot);
+  height: var(--size-dot);
+  border-radius: var(--radius-full);
+}
+
+.ds-status-dot--neutral {
+  background-color: var(--color-text-muted);
+}
+
+.ds-status-dot--success {
+  background-color: var(--color-success-solid);
+}
+
+.ds-status-dot--warning {
+  background-color: var(--color-warning);
+}
+
+.ds-status-dot--danger {
+  background-color: var(--color-danger-solid);
+}
+
+.ds-status-dot--glow {
+  box-shadow: var(--shadow-glow-danger);
+}

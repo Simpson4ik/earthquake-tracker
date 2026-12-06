@@ -24,15 +24,14 @@ function formatKpis(kpis) {
 export function buildKpiCards(kpis, selectionLabel) {
   const values = formatKpis(kpis);
   return [
-    { id: 'kpi-total', title: 'Подій у вибірці', value: values.total, change: selectionLabel, trend: 'neutral' },
-    { id: 'kpi-max-mag', title: 'Пікова магнітуда', value: values.peak, change: values.peakPlace, trend: 'danger' },
-    { id: 'kpi-avg-depth', title: 'Середня глибина', value: values.avgDepth, change: 'Усереднено за вибіркою', trend: 'neutral' },
+    { id: 'kpi-total', label: 'Подій у вибірці', value: values.total, caption: selectionLabel },
+    { id: 'kpi-max-mag', label: 'Пікова магнітуда', value: values.peak, caption: values.peakPlace, captionTone: 'danger' },
+    { id: 'kpi-avg-depth', label: 'Середня глибина', value: values.avgDepth, caption: 'Усереднено за вибіркою' },
     {
       id: 'kpi-strong',
-      title: 'Сильні події',
+      label: 'Сильні події',
       value: values.strongCount,
-      change: formatMinMagnitude(ALERT_MAGNITUDE),
-      trend: 'neutral',
+      caption: formatMinMagnitude(ALERT_MAGNITUDE),
     },
   ];
 }
